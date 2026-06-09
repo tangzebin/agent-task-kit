@@ -1,0 +1,51 @@
+{
+  "name": "agent-task-kit",
+  "version": "0.1.0",
+  "description": "CLI and SDK for turning product briefs into parallel agent task packets.",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "keywords": [
+    "ai-agents",
+    "agent-orchestration",
+    "cli",
+    "task-planning",
+    "typescript"
+  ],
+  "bin": {
+    "agent-task-kit": "./dist/cli.js",
+    "atk": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.8"
+  }
+}

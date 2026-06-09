@@ -1,0 +1,22 @@
+name: Agent Task Kit Demo
+
+on:
+  pull_request:
+    paths:
+      - "briefs/**/*.md"
+      - ".github/workflows/agent-task-kit.yml"
+
+jobs:
+  generate-agent-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g agent-task-kit
+      - run: agent-task-kit briefs/launch.md --out-dir agent-tasks --max-parallelism 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-task-plan
+          path: agent-tasks
